@@ -19,21 +19,16 @@
       --muted: #64748b;
       --border: rgba(56,189,248,0.15);
       --radius: 12px;
-      --mono: 'Space Mono', monospace;
-      --sans: 'Sora', sans-serif;
+      --mono: 'Space Mono', 'Courier New', monospace;
+      --sans: 'Sora', system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(10,15,30,0.85); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px;
-    }
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,15,30,0.85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .nav-brand { font-family: var(--mono); font-size: .85rem; color: var(--accent); letter-spacing: .08em; }
     .nav-links { display: flex; gap: 1.5rem; list-style: none; }
     .nav-links a { font-size: .78rem; font-family: var(--mono); color: var(--muted); text-decoration: none; letter-spacing: .06em; text-transform: uppercase; transition: color .2s; }
@@ -41,7 +36,7 @@
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--accent); border-radius: 2px; transition: .3s; }
 
-    /* ── HERO ── */
+    /* HERO */
     #accueil { min-height: 100vh; padding: 100px 2rem 4rem; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 70% 60% at 20% 40%, rgba(56,189,248,.08) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(129,140,248,.07) 0%, transparent 60%); }
     .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(56,189,248,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.04) 1px, transparent 1px); background-size: 60px 60px; }
@@ -62,7 +57,7 @@
     .hero-badge-label { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .1em; }
     .hero-badge-val { font-size: 1rem; font-weight: 700; color: var(--accent); margin-top: .25rem; }
 
-    /* ── SECTIONS ── */
+    /* SECTIONS */
     section { padding: 5rem 2rem; }
     .container { max-width: 1000px; margin: 0 auto; }
     .section-label { font-family: var(--mono); font-size: .72rem; color: var(--accent); letter-spacing: .18em; text-transform: uppercase; margin-bottom: .75rem; display: flex; align-items: center; gap: .5rem; }
@@ -70,17 +65,17 @@
     .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 1rem; }
     .section-desc { color: var(--muted); max-width: 560px; margin-bottom: 3rem; }
 
-    /* ── A PROPOS ── */
+    /* A PROPOS */
     #apropos { background: var(--surface); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
-    .about-photo { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
+    .about-photo-placeholder { width: 100%; aspect-ratio: 3/4; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface2); display: flex; align-items: center; justify-content: center; font-size: 5rem; }
     .about-cards { display: flex; flex-direction: column; gap: 1rem; }
     .about-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
     .about-card h3 { font-family: var(--mono); font-size: .78rem; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .6rem; }
     .about-card p { color: var(--muted); font-size: .9rem; }
     .about-card p + p { margin-top: .5rem; }
 
-    /* ── STAGES ── */
+    /* STAGES */
     .stages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     .stage-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
     .stage-card:hover { border-color: var(--accent); transform: translateY(-4px); }
@@ -91,11 +86,11 @@
     .stage-missions h4 { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem; }
     .stage-missions ul { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
     .stage-missions li { font-size: .85rem; color: var(--text); display: flex; align-items: flex-start; gap: .5rem; }
-    .stage-missions li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+    .stage-missions li::before { content: '&#8594;'; color: var(--accent); flex-shrink: 0; }
     .stage-skills { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
     .tag { font-family: var(--mono); font-size: .68rem; padding: .2rem .6rem; border-radius: 4px; background: rgba(56,189,248,.08); border: 1px solid rgba(56,189,248,.2); color: var(--accent); }
 
-    /* ── PROJETS ── */
+    /* PROJETS */
     #projets { background: var(--surface); }
     .projets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
     .projet-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s, transform .2s; display: flex; flex-direction: column; }
@@ -107,9 +102,9 @@
     .projet-desc { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; flex: 1; }
     .projet-results { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
     .projet-results li { font-size: .8rem; color: var(--text); display: flex; align-items: flex-start; gap: .5rem; }
-    .projet-results li::before { content: '✓'; color: var(--accent3); flex-shrink: 0; }
+    .projet-results li::before { content: '&#10003;'; color: var(--accent3); flex-shrink: 0; }
 
-    /* ── COMPETENCES ── */
+    /* COMPETENCES */
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
     .skill-category { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
     .skill-category h3 { font-weight: 700; margin-bottom: 1.25rem; font-size: .95rem; color: var(--text); }
@@ -118,21 +113,16 @@
     .skill-name { color: var(--text); }
     .skill-pct { font-family: var(--mono); color: var(--accent); font-size: .75rem; }
     .skill-bar { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
-    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 1s ease; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; width: 0; transition: width 1s ease; }
     .tools-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
     .tools-box h3 { font-weight: 700; margin-bottom: 1rem; }
     .tools-list { display: flex; flex-wrap: wrap; gap: .5rem; }
     .tool-tag { font-family: var(--mono); font-size: .72rem; padding: .3rem .75rem; border-radius: 4px; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); transition: all .15s; }
     .tool-tag:hover { color: var(--accent); border-color: var(--accent); }
-    .tableau-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: .85rem; }
-    th { font-family: var(--mono); font-size: .72rem; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; padding: .75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
-    td { padding: .75rem 1rem; color: var(--muted); border-bottom: 1px solid rgba(56,189,248,.05); }
-    tr:hover td { background: var(--surface2); }
 
-    /* ── VEILLE ── */
+    /* VEILLE */
     #veille { background: var(--surface); }
-    .veille-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .veille-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 2rem; }
     .veille-header { display: flex; align-items: center; gap: 1.5rem; padding: 2rem; border-bottom: 1px solid var(--border); }
     .veille-img-placeholder { width: 140px; height: 100px; background: linear-gradient(135deg, var(--surface2), var(--bg)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border-radius: 8px; flex-shrink: 0; }
     .veille-cat { font-family: var(--mono); font-size: .7rem; color: var(--accent3); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem; }
@@ -146,14 +136,11 @@
     .veille-impact { padding: 1.5rem 2rem; background: var(--surface2); border-top: 1px solid var(--border); }
     .veille-impact h4 { font-family: var(--mono); font-size: .72rem; color: var(--accent2); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
     .veille-impact p { font-size: .88rem; color: var(--muted); }
-    .veille-sources { padding: 1.5rem 2rem; border-top: 1px solid var(--border); }
-    .veille-sources h4 { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .75rem; }
-    .veille-source-links { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .veille-source-links a { font-size: .82rem; color: var(--accent); text-decoration: none; transition: color .2s; }
-    .veille-source-links a:hover { color: var(--accent2); }
     .veille-techs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .article-link { display: inline-block; margin-top: 1rem; font-family: var(--mono); font-size: .72rem; color: var(--accent); text-decoration: none; border: 1px solid rgba(56,189,248,.3); padding: .3rem .75rem; border-radius: 4px; transition: all .2s; }
+    .article-link:hover { border-color: var(--accent); background: rgba(56,189,248,.08); }
 
-    /* ── CONTACT ── */
+    /* CONTACT */
     .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2.5rem; }
     .contact-info { display: flex; flex-direction: column; gap: 1rem; }
     .contact-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; gap: 1rem; }
@@ -173,7 +160,7 @@
 
     @media (max-width: 768px) {
       .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; gap: 1.25rem; }
+      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; gap: 1.25rem; z-index: 99; }
       .hamburger { display: flex; }
       .hero-inner { grid-template-columns: 1fr; }
       .hero-badge { display: none; }
@@ -196,10 +183,10 @@
   <div class="nav-brand">BTS SISR</div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#accueil">Accueil</a></li>
-    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#apropos">&#192; propos</a></li>
     <li><a href="#stages">Stages</a></li>
     <li><a href="#projets">Projets</a></li>
-    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#competences">Comp&#233;tences</a></li>
     <li><a href="#veille">Veille</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -216,51 +203,46 @@
     <div>
       <div class="hero-label">Bonjour, je suis</div>
       <h1 class="hero-name">Yassine<br>AKHOURFI</h1>
-      <p class="hero-sub">Étudiant en BTS SIO – SISR</p>
-      <p class="hero-desc">Passionné par les infrastructures réseaux et la cybersécurité, je développe mes compétences en administration système et sécurité informatique.</p>
+      <p class="hero-sub">&#201;tudiant en BTS SIO &#8211; SISR</p>
+      <p class="hero-desc">Passionn&#233; par les infrastructures r&#233;seaux et la cybers&#233;curit&#233;, je d&#233;veloppe mes comp&#233;tences en administration syst&#232;me et s&#233;curit&#233; informatique.</p>
       <div class="hero-btns">
         <a href="#contact" class="btn btn-primary">Me contacter</a>
         <a href="#projets" class="btn btn-outline">Voir mes projets</a>
-        <!-- Remplace le # par le lien de ton PDF -->
-        <a href="#" class="btn btn-outline" target="_blank">📄 Tableau de synthèse</a>
       </div>
     </div>
     <div class="hero-badge">
-      <div class="hero-badge-icon">🎓</div>
+      <div class="hero-badge-icon">&#127891;</div>
       <div class="hero-badge-label">Formation</div>
       <div class="hero-badge-val">BTS SIO SISR</div>
-      <div style="font-size:.78rem;color:var(--muted);margin-top:.35rem;">Lycée Joseph-Marie Carriat</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.35rem;">Lyc&#233;e Joseph-Marie Carriat</div>
     </div>
   </div>
 </section>
 
-<!-- À PROPOS -->
+<!-- A PROPOS -->
 <section id="apropos">
   <div class="container">
     <div class="section-label">Qui suis-je ?</div>
-    <h2 class="section-title">À propos de moi</h2>
+    <h2 class="section-title">&#192; propos de moi</h2>
     <div class="about-grid fade-in">
-      <img src="professional-student-portrait.png" alt="Photo de profil" class="about-photo"
-        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-      <div class="about-photo" style="display:none;align-items:center;justify-content:center;font-size:5rem;background:var(--surface2);">👤</div>
+      <div class="about-photo-placeholder">&#128100;</div>
       <div class="about-cards">
         <div class="about-card">
           <h3>Formation</h3>
-          <p>Je suis actuellement en deuxième année de BTS SIO, option SISR, après avoir obtenu un baccalauréat professionnel SN, option RISC.</p>
+          <p>Je suis actuellement en deuxi&#232;me ann&#233;e de BTS SIO, option SISR, apr&#232;s avoir obtenu un baccalaur&#233;at professionnel SN, option RISC.</p>
         </div>
         <div class="about-card">
           <h3>Objectifs</h3>
-          <p>Mon projet professionnel est encore en cours de réflexion. Je ne sais pas encore précisément vers quel métier m'orienter, mais je souhaite me réorienter vers une voie qui correspond davantage à mes envies et à mes objectifs pour l'avenir.</p>
+          <p>Mon projet professionnel est encore en cours de r&#233;flexion. Je souhaite me r&#233;orienter vers une voie qui correspond davantage &#224; mes envies et &#224; mes objectifs pour l&#8217;avenir.</p>
         </div>
         <div class="about-card">
-          <h3>Expérience</h3>
-          <p>J'ai effectué un stage de 6 semaines en entreprise lors de ma première année, puis un stage de 7 semaines durant ma deuxième année. Lors de mon baccalauréat professionnel, j'ai également réalisé plusieurs périodes de stage, représentant un total de 22 semaines.</p>
+          <h3>Exp&#233;rience</h3>
+          <p>J&#8217;ai effectu&#233; un stage de 6 semaines lors de ma premi&#232;re ann&#233;e, puis un stage de 7 semaines durant ma deuxi&#232;me ann&#233;e. Lors de mon baccalaur&#233;at professionnel, j&#8217;ai r&#233;alis&#233; plusieurs p&#233;riodes de stage repr&#233;sentant un total de 22 semaines.</p>
         </div>
         <div class="about-card">
           <h3>Mon parcours</h3>
-          <p>Je suis actuellement en deuxième année de BTS SIO, option SISR, après avoir obtenu un baccalauréat professionnel SN, option RISC.</p>
-          <p>Au cours de ma formation, j'ai eu l'occasion de développer et de renforcer mes compétences en informatique, aussi bien sur le plan technique que pratique.</p>
-          <p>Aujourd'hui, je souhaite me réorienter vers une voie qui correspond davantage à mes envies et à mes objectifs pour l'avenir.</p>
+          <p>Au cours de ma formation, j&#8217;ai eu l&#8217;occasion de d&#233;velopper et de renforcer mes comp&#233;tences en informatique, aussi bien sur le plan technique que pratique.</p>
+          <p>Aujourd&#8217;hui, je souhaite me r&#233;orienter vers une voie qui correspond davantage &#224; mes envies.</p>
         </div>
       </div>
     </div>
@@ -270,44 +252,44 @@
 <!-- STAGES -->
 <section id="stages">
   <div class="container">
-    <div class="section-label">Expériences professionnelles</div>
+    <div class="section-label">Exp&#233;riences professionnelles</div>
     <h2 class="section-title">Stages</h2>
-    <p class="section-desc">Mes expériences professionnelles en entreprise</p>
+    <p class="section-desc">Mes exp&#233;riences professionnelles en entreprise</p>
     <div class="stages-grid fade-in">
 
       <div class="stage-card">
-        <div class="stage-year">1ère Année · Mai – Juin 2025</div>
-        <div class="stage-title">Stage de première année</div>
-        <div class="stage-company">Téréva – Bourg-en-Bresse</div>
-        <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem;">Téréva est une entreprise spécialisée dans la distribution de matériels et d'équipements pour les professionnels du bâtiment, notamment dans les domaines du sanitaire, de la plomberie, du chauffage, de la climatisation et de l'électricité.</p>
+        <div class="stage-year">1&#232;re Ann&#233;e &middot; Mai &#8211; Juin 2025</div>
+        <div class="stage-title">Stage de premi&#232;re ann&#233;e</div>
+        <div class="stage-company">T&#233;r&#233;va &#8211; Bourg-en-Bresse</div>
+        <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem;">T&#233;r&#233;va est une entreprise sp&#233;cialis&#233;e dans la distribution de mat&#233;riels et d&#8217;&#233;quipements pour les professionnels du b&#226;timent, notamment dans les domaines du sanitaire, de la plomberie, du chauffage et de l&#8217;&#233;lectricit&#233;.</p>
         <div class="stage-missions">
-          <h4>Missions réalisées</h4>
+          <h4>Missions r&#233;alis&#233;es</h4>
           <ul>
-            <li>Préparation de poste</li>
-            <li>Tri et mise à jour des numéros de téléphone</li>
+            <li>Pr&#233;paration de poste</li>
+            <li>Tri et mise &#224; jour des num&#233;ros de t&#233;l&#233;phone</li>
             <li>Modification de profils utilisateurs</li>
           </ul>
         </div>
         <div class="stage-skills">
-          <span class="tag">Gestion et mise à jour de bases de données</span>
-          <span class="tag">Organisation et traitement de données</span>
-          <span class="tag">Préparation et configuration de postes informatiques</span>
+          <span class="tag">Gestion et mise &#224; jour de bases de donn&#233;es</span>
+          <span class="tag">Organisation et traitement de donn&#233;es</span>
+          <span class="tag">Pr&#233;paration et configuration de postes</span>
         </div>
       </div>
 
       <div class="stage-card">
-        <div class="stage-year">2ème Année · Janvier – Février 2026</div>
-        <div class="stage-title">Stage de deuxième année</div>
-        <div class="stage-company">Téréva – Bourg-en-Bresse</div>
-        <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem;">Téréva est une entreprise spécialisée dans la distribution de matériels et d'équipements pour les professionnels du bâtiment, notamment dans les domaines du sanitaire, de la plomberie, du chauffage, de la climatisation et de l'électricité.</p>
+        <div class="stage-year">2&#232;me Ann&#233;e &middot; Janvier &#8211; F&#233;vrier 2026</div>
+        <div class="stage-title">Stage de deuxi&#232;me ann&#233;e</div>
+        <div class="stage-company">T&#233;r&#233;va &#8211; Bourg-en-Bresse</div>
+        <p style="font-size:.83rem;color:var(--muted);margin-bottom:1rem;">T&#233;r&#233;va est une entreprise sp&#233;cialis&#233;e dans la distribution de mat&#233;riels et d&#8217;&#233;quipements pour les professionnels du b&#226;timent, notamment dans les domaines du sanitaire, de la plomberie, du chauffage et de l&#8217;&#233;lectricit&#233;.</p>
         <div class="stage-missions">
-          <h4>Missions réalisées</h4>
+          <h4>Missions r&#233;alis&#233;es</h4>
           <ul>
-            <li>Préparation de poste</li>
+            <li>Pr&#233;paration de poste</li>
           </ul>
         </div>
         <div class="stage-skills">
-          <span class="tag">Préparation et configuration de postes informatiques</span>
+          <span class="tag">Pr&#233;paration et configuration de postes informatiques</span>
         </div>
       </div>
 
@@ -318,64 +300,64 @@
 <!-- PROJETS -->
 <section id="projets">
   <div class="container">
-    <div class="section-label">Réalisations</div>
+    <div class="section-label">R&#233;alisations</div>
     <h2 class="section-title">Projets</h2>
-    <p class="section-desc">Réalisations académiques, professionnelles et personnelles</p>
+    <p class="section-desc">R&#233;alisations acad&#233;miques, professionnelles et personnelles</p>
     <div class="projets-grid fade-in">
 
       <div class="projet-card">
-        <div class="projet-img-placeholder">🖥️</div>
+        <div class="projet-img-placeholder">&#128421;</div>
         <div class="projet-body">
-          <div class="projet-context">2ème année BTS</div>
+          <div class="projet-context">2&#232;me ann&#233;e BTS</div>
           <div class="projet-title">La Virtualisation</div>
-          <p class="projet-desc">Découverte et mise en œuvre des principes de virtualisation pour héberger plusieurs environnements sur une même infrastructure physique et optimiser l'utilisation des ressources.</p>
+          <p class="projet-desc">D&#233;couverte et mise en &#339;uvre des principes de virtualisation pour h&#233;berger plusieurs environnements sur une m&#234;me infrastructure physique.</p>
           <ul class="projet-results">
-            <li>Création et gestion d'environnements virtualisés</li>
-            <li>Optimisation des ressources matérielles</li>
-            <li>Simplification du déploiement des services</li>
+            <li>Cr&#233;ation et gestion d&#8217;environnements virtualis&#233;s</li>
+            <li>Optimisation des ressources mat&#233;rielles</li>
+            <li>Simplification du d&#233;ploiement des services</li>
           </ul>
         </div>
       </div>
 
       <div class="projet-card">
-        <div class="projet-img-placeholder">⚙️</div>
+        <div class="projet-img-placeholder">&#9881;</div>
         <div class="projet-body">
-          <div class="projet-context">2ème année BTS</div>
-          <div class="projet-title">Déploiement de postes – WDS / MDT / WSUS</div>
-          <p class="projet-desc">Mise en place d'une solution de déploiement automatisé de postes Windows avec gestion des images système, déploiement applicatif et administration des mises à jour.</p>
+          <div class="projet-context">2&#232;me ann&#233;e BTS</div>
+          <div class="projet-title">D&#233;ploiement de postes &#8211; WDS / MDT / WSUS</div>
+          <p class="projet-desc">Mise en place d&#8217;une solution de d&#233;ploiement automatis&#233; de postes Windows avec gestion des images syst&#232;me et administration des mises &#224; jour.</p>
           <ul class="projet-results">
-            <li>Automatisation de l'installation des postes clients</li>
-            <li>Standardisation des déploiements système</li>
-            <li>Gestion centralisée des mises à jour Windows</li>
+            <li>Automatisation de l&#8217;installation des postes clients</li>
+            <li>Standardisation des d&#233;ploiements syst&#232;me</li>
+            <li>Gestion centralis&#233;e des mises &#224; jour Windows</li>
           </ul>
         </div>
       </div>
 
       <div class="projet-card">
-        <div class="projet-img-placeholder">🏢</div>
+        <div class="projet-img-placeholder">&#127962;</div>
         <div class="projet-body">
-          <div class="projet-context">2ème année BTS</div>
-          <div class="projet-title">AD – GPO</div>
-          <p class="projet-desc">Administration d'un environnement Active Directory avec création et gestion des stratégies de groupe afin de centraliser la configuration et la sécurisation des postes utilisateurs.</p>
+          <div class="projet-context">2&#232;me ann&#233;e BTS</div>
+          <div class="projet-title">AD &#8211; GPO</div>
+          <p class="projet-desc">Administration d&#8217;un environnement Active Directory avec cr&#233;ation et gestion des strat&#233;gies de groupe afin de centraliser la configuration et la s&#233;curisation des postes.</p>
           <ul class="projet-results">
-            <li>Déploiement d'un domaine Active Directory fonctionnel</li>
-            <li>Mise en place de stratégies de groupe</li>
-            <li>Renforcement de la sécurité de l'environnement Windows</li>
+            <li>D&#233;ploiement d&#8217;un domaine Active Directory fonctionnel</li>
+            <li>Mise en place de strat&#233;gies de groupe</li>
+            <li>Renforcement de la s&#233;curit&#233; Windows</li>
           </ul>
         </div>
       </div>
 
       <div class="projet-card">
-        <div class="projet-img-placeholder">🌐</div>
+        <div class="projet-img-placeholder">&#127760;</div>
         <div class="projet-body">
-          <div class="projet-context">2ème année BTS</div>
+          <div class="projet-context">2&#232;me ann&#233;e BTS</div>
           <div class="projet-title">Atelier professionnelle</div>
-          <p class="projet-desc">Conception et déploiement d'une infrastructure complète pour l'entreprise Hyperlink incluant réseau, stockage et services applicatifs, avec sécurisation des accès et mise en place de solutions centralisées.</p>
+          <p class="projet-desc">Conception et d&#233;ploiement d&#8217;une infrastructure compl&#232;te pour l&#8217;entreprise Hyperlink incluant r&#233;seau, stockage et services applicatifs avec acc&#232;s s&#233;curis&#233;s.</p>
           <ul class="projet-results">
-            <li>Configuration des VLANs, du routage inter-VLAN et du VPN</li>
-            <li>Déploiement des services Active Directory, DNS et DHCP</li>
-            <li>Mise en place d'un stockage réseau sécurisé avec TrueNAS</li>
-            <li>Installation d'un environnement Odoo avec base de données et accès web sécurisé</li>
+            <li>Configuration des VLANs, routage inter-VLAN et VPN</li>
+            <li>D&#233;ploiement des services Active Directory, DNS et DHCP</li>
+            <li>Stockage r&#233;seau s&#233;curis&#233; avec TrueNAS</li>
+            <li>Installation d&#8217;un environnement Odoo avec base de donn&#233;es</li>
           </ul>
         </div>
       </div>
@@ -384,67 +366,65 @@
   </div>
 </section>
 
-<!-- COMPÉTENCES -->
+<!-- COMPETENCES -->
 <section id="competences">
   <div class="container">
     <div class="section-label">Expertise</div>
-    <h2 class="section-title">Compétences</h2>
-    <p class="section-desc">Mes domaines d'expertise technique et outils maîtrisés</p>
+    <h2 class="section-title">Comp&#233;tences</h2>
+    <p class="section-desc">Mes domaines d&#8217;expertise technique et outils ma&#238;tris&#233;s</p>
 
     <div class="skills-grid fade-in">
-
       <div class="skill-category">
-        <h3>🖥️ Administration Système</h3>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Windows Server</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Linux (Debian/Ubuntu)</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Active Directory</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">PowerShell / Bash</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
+        <h3>&#128421; Administration Syst&#232;me</h3>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Windows Server</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Linux (Debian/Ubuntu)</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Active Directory</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">PowerShell / Bash</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
       </div>
 
       <div class="skill-category">
-        <h3>🌐 Réseaux</h3>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">TCP/IP</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Cisco IOS</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">VLANs &amp; Routage</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">VPN &amp; Firewall</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
+        <h3>&#127760; R&#233;seaux</h3>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">TCP/IP</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Cisco IOS</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">VLANs &amp; Routage</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">VPN &amp; Firewall</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
       </div>
 
       <div class="skill-category">
-        <h3>🔐 Cybersécurité</h3>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Sécurité réseau</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Pare-feu (pfSense)</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Analyse de logs</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Hardening système</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
+        <h3>&#128272; Cybers&#233;curit&#233;</h3>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">S&#233;curit&#233; r&#233;seau</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Pare-feu (pfSense)</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Analyse de logs</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Hardening syst&#232;me</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
       </div>
 
       <div class="skill-category">
-        <h3>💻 Virtualisation</h3>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">VMware ESXi</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Hyper-V</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Docker</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Proxmox</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
+        <h3>&#128187; Virtualisation</h3>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">VMware ESXi</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Hyper-V</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Docker</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Proxmox</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
       </div>
 
       <div class="skill-category">
-        <h3>☁️ Cloud Computing</h3>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Azure</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-width="60" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">AWS (bases)</span><span class="skill-pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-width="55" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Microsoft 365</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Infrastructure as Code</span><span class="skill-pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-width="50" style="width:0"></div></div></div>
+        <h3>&#9729; Cloud Computing</h3>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Azure</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-width="60"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">AWS (bases)</span><span class="skill-pct">55%</span></div><div class="skill-bar"><div class="skill-fill" data-width="55"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Microsoft 365</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Infrastructure as Code</span><span class="skill-pct">50%</span></div><div class="skill-bar"><div class="skill-fill" data-width="50"></div></div></div>
       </div>
 
       <div class="skill-category">
-        <h3>🗄️ Bases de données</h3>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">MySQL / MariaDB</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">PostgreSQL</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">SQL Server</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-width="60" style="width:0"></div></div></div>
-        <div class="skill-item"><div class="skill-header"><span class="skill-name">Sauvegarde &amp; Restauration</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75" style="width:0"></div></div></div>
+        <h3>&#128451; Bases de donn&#233;es</h3>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">MySQL / MariaDB</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">PostgreSQL</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">SQL Server</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-width="60"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Sauvegarde &amp; Restauration</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
       </div>
-
     </div>
 
     <div class="tools-box fade-in">
-      <h3>🛠 Outils &amp; Technologies</h3>
+      <h3>&#128295; Outils &amp; Technologies</h3>
       <div class="tools-list">
         <span class="tool-tag">Git</span>
         <span class="tool-tag">Ansible</span>
@@ -461,81 +441,134 @@
       </div>
     </div>
 
-    <div class="fade-in">
-      <h3 style="font-weight:700;margin-bottom:1rem;">Tableau de synthèse des réalisations professionnelles</h3>
-      <div class="tableau-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Réalisation</th>
-              <th>Contexte</th>
-              <th>Compétences mobilisées</th>
-              <th>Période</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>[Réalisation 1]</td><td>[Stage / Cours]</td><td>[Compétences]</td><td>[Date]</td></tr>
-            <tr><td>[Réalisation 2]</td><td>[Stage / Cours]</td><td>[Compétences]</td><td>[Date]</td></tr>
-            <tr><td>[Réalisation 3]</td><td>[Stage / Cours]</td><td>[Compétences]</td><td>[Date]</td></tr>
-            <tr><td>[Réalisation 4]</td><td>[Stage / Cours]</td><td>[Compétences]</td><td>[Date]</td></tr>
-            <tr><td>[Réalisation 5]</td><td>[Stage / Cours]</td><td>[Compétences]</td><td>[Date]</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
   </div>
 </section>
 
 <!-- VEILLE -->
 <section id="veille">
   <div class="container">
-    <div class="section-label">Actualités tech</div>
+    <div class="section-label">Actualit&#233;s tech</div>
     <h2 class="section-title">Veille Technologique</h2>
-    <p class="section-desc">Suivi des tendances et innovations en cybersécurité</p>
+    <p class="section-desc">Suivi des tendances et innovations en biotechnologie &#8211; Mars 2026</p>
+
     <div class="veille-card fade-in">
       <div class="veille-header">
-        <div class="veille-img-placeholder">🛡️</div>
+        <div class="veille-img-placeholder">&#129516;</div>
         <div>
-          <div class="veille-cat">Cybersécurité</div>
-          <div class="veille-title">Zero Trust Architecture</div>
-          <div class="veille-subtitle">L'avenir de la cybersécurité en entreprise</div>
+          <div class="veille-cat">Biotechnologie</div>
+          <div class="veille-title">C&#8217;est quoi, la Biotech ?</div>
+          <div class="veille-subtitle">Application de la science et la technologie au vivant pour produire des connaissances, des biens ou des services</div>
           <div class="veille-techs">
-            <span class="tag">Microsoft Azure AD</span>
-            <span class="tag">Okta</span>
-            <span class="tag">Cloudflare Access</span>
-            <span class="tag">Palo Alto Networks</span>
-            <span class="tag">Zscaler</span>
+            <span class="tag">Sant&#233;</span>
+            <span class="tag">Th&#233;rapie g&#233;nique</span>
+            <span class="tag">Anticorps</span>
+            <span class="tag">IA &amp; Pharma</span>
+            <span class="tag">M&amp;A</span>
           </div>
         </div>
       </div>
       <div class="veille-body">
         <div class="veille-section">
-          <h4>Introduction</h4>
-          <p style="font-size:.88rem;color:var(--muted);">Le modèle Zero Trust représente un changement de paradigme dans la sécurité informatique. Contrairement aux approches traditionnelles qui font confiance aux utilisateurs à l'intérieur du périmètre réseau, Zero Trust part du principe que la confiance ne doit jamais être accordée implicitement et doit être continuellement vérifiée.</p>
+          <h4>D&#233;finition</h4>
+          <p style="font-size:.88rem;color:var(--muted);">La biotechnologie consiste &#224; appliquer la science et la technologie au vivant &#8212; organismes, cellules, composants biologiques et proc&#233;d&#233;s biologiques &#8212; pour produire des connaissances, des biens ou des services. En pratique, cela couvre surtout les m&#233;dicaments biologiques, la th&#233;rapie g&#233;nique, l&#8217;&#233;dition g&#233;n&#233;tique, les outils de diagnostic, et une partie de la bio-industrie.</p>
         </div>
         <div class="veille-section">
-          <h4>Points clés</h4>
+          <h4>Tendances 2026</h4>
           <ul class="veille-points">
-            <li><strong>Principe fondamental</strong>"Never trust, always verify" – vérification continue de tous les utilisateurs et appareils, qu'ils soient à l'intérieur ou à l'extérieur du réseau.</li>
-            <li><strong>Micro-segmentation</strong>Division du réseau en zones de sécurité plus petites pour maintenir un accès séparé aux différentes parties du réseau.</li>
-            <li><strong>Authentification multi-facteurs</strong>Utilisation systématique de MFA pour vérifier l'identité des utilisateurs avant d'accorder l'accès aux ressources.</li>
-            <li><strong>Principe du moindre privilège</strong>Les utilisateurs n'ont accès qu'aux ressources strictement nécessaires à leur fonction, limitant ainsi la surface d'attaque.</li>
+            <li><strong>L&#8217;IA devient strat&#233;gique</strong>L&#8217;IA est d&#233;sormais trait&#233;e comme un outil de cr&#233;ation d&#8217;actifs th&#233;rapeutiques, pas seulement comme un outil d&#8217;analyse.</li>
+            <li><strong>Retour des acquisitions</strong>Les big pharma cherchent activement des biotechs pour alimenter leurs pipelines face aux expirations de brevets.</li>
+            <li><strong>Les essais cliniques restent le juge final</strong>La valeur du secteur repose toujours sur les r&#233;sultats cliniques.</li>
+            <li><strong>Innovation radicale ET incr&#233;mentale</strong>Le secteur m&#233;lange ruptures (IA, th&#233;rapie g&#233;nique) et optimisations de traitements existants.</li>
           </ul>
         </div>
       </div>
       <div class="veille-impact">
-        <h4>Impact et perspectives</h4>
-        <p>L'adoption du Zero Trust est devenue cruciale avec l'augmentation du télétravail et l'utilisation croissante du cloud. Les entreprises qui implémentent ce modèle constatent une réduction significative des incidents de sécurité et une meilleure conformité réglementaire.</p>
+        <h4>Synth&#232;se</h4>
+        <p>Sur les trois derni&#232;res semaines, les signaux forts sont&#160;: mont&#233;e de l&#8217;IA dans la d&#233;couverte de m&#233;dicaments, retour des acquisitions, importance des donn&#233;es cliniques, et valorisation des actifs th&#233;rapeutiques diff&#233;renciants.</p>
       </div>
-      <div class="veille-sources">
-        <h4>Sources et ressources</h4>
-        <div class="veille-source-links">
-          <a href="https://www.nist.gov/publications/zero-trust-architecture" target="_blank">↗ NIST Zero Trust Architecture – Documentation officielle</a>
-          <a href="https://www.microsoft.com/security/zero-trust" target="_blank">↗ Microsoft Zero Trust – Guide pratique</a>
-          <a href="https://www.ssi.gouv.fr" target="_blank">↗ ANSSI – Recommandations – Référentiel français</a>
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <div class="section-label" style="margin-bottom:.4rem;">5 articles r&#233;cents &#8211; Sources Reuters</div>
+    </div>
+
+    <div class="projets-grid fade-in">
+
+      <div class="projet-card">
+        <div class="projet-img-placeholder">&#129302;</div>
+        <div class="projet-body">
+          <div class="projet-context" style="display:flex;justify-content:space-between;color:var(--accent)"><span>29 mars 2026</span><span>Partenariat IA</span></div>
+          <div class="projet-title">Eli Lilly &amp; Insilico Medicine</div>
+          <p class="projet-desc">Lilly &#233;tend son accord avec Insilico Medicine jusqu&#8217;&#224; 2,75 milliards de dollars autour de la d&#233;couverte de m&#233;dicaments assist&#233;e par IA. La fronti&#232;re entre biotech et IA appliqu&#233;e &#224; la pharma devient un des axes les plus chauds du secteur.</p>
+          <ul class="projet-results">
+            <li>IA comme levier concret de pipeline</li>
+            <li>Acc&#233;l&#233;ration de l&#8217;identification de cibles mol&#233;culaires</li>
+            <li>Valeur strat&#233;gique croissante des acteurs IA-pharma</li>
+          </ul>
+          <a class="article-link" href="https://www.reuters.com/business/healthcare-pharmaceuticals/insilico-medicine-secures-275-billion-drug-collaboration-deal-with-eli-lilly-2026-03-29/" target="_blank" rel="noopener">&#8599; Lire sur Reuters</a>
         </div>
       </div>
+
+      <div class="projet-card">
+        <div class="projet-img-placeholder">&#128138;</div>
+        <div class="projet-body">
+          <div class="projet-context" style="display:flex;justify-content:space-between;color:var(--accent)"><span>27 mars 2026</span><span>Acquisition</span></div>
+          <div class="projet-title">Novartis rachète Excellergy</div>
+          <p class="projet-desc">Novartis a annonc&#233; le rachat de la biotech am&#233;ricaine Excellergy pour jusqu&#8217;&#224; 2 milliards de dollars. L&#8217;actif cl&#233; est Exl-111, un candidat contre l&#8217;allergie alimentaire, pour renforcer le portefeuille anti-allergique du groupe.</p>
+          <ul class="projet-results">
+            <li>Actifs biotech cibl&#233;s tr&#232;s valoris&#233;s</li>
+            <li>Compensation des pressions des biosimilaires</li>
+            <li>Renforcement d&#8217;une franchise existante</li>
+          </ul>
+          <a class="article-link" href="https://www.reuters.com/business/healthcare-pharmaceuticals/novartis-pay-up-2-billion-us-biotech-firm-excellergy-2026-03-27/" target="_blank" rel="noopener">&#8599; Lire sur Reuters</a>
+        </div>
+      </div>
+
+      <div class="projet-card">
+        <div class="projet-img-placeholder">&#129536;</div>
+        <div class="projet-body">
+          <div class="projet-context" style="display:flex;justify-content:space-between;color:var(--accent)"><span>27 mars 2026</span><span>Essai clinique</span></div>
+          <div class="projet-title">AstraZeneca &#8211; R&#233;sultats COPD</div>
+          <p class="projet-desc">Le candidat tozorakimab d&#8217;AstraZeneca a r&#233;duit les exacerbations mod&#233;r&#233;es &#224; s&#233;v&#232;res de BPCO dans deux essais de phase avanc&#233;e. Un anticorps monoclonal ciblant IL-33 avec un fort potentiel commercial.</p>
+          <ul class="projet-results">
+            <li>Efficacit&#233; robuste sur grande indication inflammatoire</li>
+            <li>Impact direct possible sur la valorisation boursi&#232;re</li>
+            <li>Signal fort pour les mouvements de M&amp;A</li>
+          </ul>
+          <a class="article-link" href="https://www.reuters.com/business/healthcare-pharmaceuticals/astrazeneca-drug-reduces-flare-ups-chronic-lung-disease-late-stage-trials-2026-03-27/" target="_blank" rel="noopener">&#8599; Lire sur Reuters</a>
+        </div>
+      </div>
+
+      <div class="projet-card">
+        <div class="projet-img-placeholder">&#128300;</div>
+        <div class="projet-body">
+          <div class="projet-context" style="display:flex;justify-content:space-between;color:var(--accent)"><span>25 mars 2026</span><span>Acquisition</span></div>
+          <div class="projet-title">Merck rachète Terns Pharma</div>
+          <p class="projet-desc">Merck a annonc&#233; le rachat de Terns Pharma pour 6,7 milliards de dollars pour renforcer son pipeline en oncologie avant l&#8217;expiration du brevet de Keytruda en 2028. L&#8217;actif principal&#160;: TERN-701 contre la leuc&#233;mie my&#233;lo&#239;de chronique.</p>
+          <ul class="projet-results">
+            <li>Patent cliff comme moteur structurel du M&amp;A</li>
+            <li>Actifs cliniques prometteurs tr&#232;s attractifs</li>
+            <li>Illustration de la strat&#233;gie big pharma en 2026</li>
+          </ul>
+          <a class="article-link" href="https://www.reuters.com/business/healthcare-pharmaceuticals/merck-braces-keytruda-patent-loss-67-billion-terns-bet-2026-03-25/" target="_blank" rel="noopener">&#8599; Lire sur Reuters</a>
+        </div>
+      </div>
+
+      <div class="projet-card">
+        <div class="projet-img-placeholder">&#129514;</div>
+        <div class="projet-body">
+          <div class="projet-context" style="display:flex;justify-content:space-between;color:var(--accent)"><span>30 mars 2026</span><span>Approbation FDA</span></div>
+          <div class="projet-title">Biogen &#8211; Spinraza dose &#233;lev&#233;e</div>
+          <p class="projet-desc">La FDA a approuv&#233; une version &#224; dose plus &#233;lev&#233;e de Spinraza pour l&#8217;amyotrophie spinale. Innovation incr&#233;mentale mais r&#233;v&#233;latrice&#160;: la biotech avance aussi par optimisation de produits existants, pas seulement par ruptures radicales.</p>
+          <ul class="projet-results">
+            <li>Innovation incr&#233;mentale &#224; fort impact m&#233;dical</li>
+            <li>Optimisation d&#8217;un sch&#233;ma posologique existant</li>
+            <li>Fort potentiel commercial sur une indication &#233;tablie</li>
+          </ul>
+          <a class="article-link" href="https://www.reuters.com/business/healthcare-pharmaceuticals/biogen-gets-fda-approval-higher-dose-genetic-disorder-drug-2026-03-30/" target="_blank" rel="noopener">&#8599; Lire sur Reuters</a>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -545,25 +578,25 @@
   <div class="container">
     <div class="section-label">Travaillons ensemble</div>
     <h2 class="section-title">Contact</h2>
-    <p class="section-desc">N'hésitez pas à me contacter pour toute opportunité ou question</p>
+    <p class="section-desc">N&#8217;h&#233;sitez pas &#224; me contacter pour toute opportunit&#233; ou question</p>
     <div class="contact-grid fade-in">
       <div class="contact-info">
         <div class="contact-item">
-          <div class="contact-icon">✉️</div>
+          <div class="contact-icon">&#128231;</div>
           <div>
             <div class="contact-label">Email</div>
-            <div class="contact-value"><a href="mailto:yassine.akhourfi.pro@gmail.com">yassine.akhourfi.pro@gmail.com</a></div>
+            <div class="contact-value">yassine.akhourfi@example.com</div>
           </div>
         </div>
         <div class="contact-item">
-          <div class="contact-icon">📱</div>
+          <div class="contact-icon">&#128241;</div>
           <div>
-            <div class="contact-label">Téléphone</div>
+            <div class="contact-label">T&#233;l&#233;phone</div>
             <div class="contact-value"><a href="tel:+33768345590">+33 7 68 34 55 90</a></div>
           </div>
         </div>
         <div class="contact-item">
-          <div class="contact-icon">📍</div>
+          <div class="contact-icon">&#128205;</div>
           <div>
             <div class="contact-label">Localisation</div>
             <div class="contact-value">Bourg-en-Bresse, France</div>
@@ -590,45 +623,55 @@
           <label>Message</label>
           <textarea placeholder="Votre message..."></textarea>
         </div>
-        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="handleContact(event)">Envoyer le message</button>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" id="sendBtn">Envoyer le message</button>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Yassine AKHOURFI – Portfolio BTS SIO SISR
+  &copy; 2026 Yassine AKHOURFI &#8211; Portfolio BTS SIO SISR
 </footer>
 
 <script>
+  // Hamburger menu
   const hamburger = document.getElementById('hamburger');
   const navLinks = document.getElementById('navLinks');
-  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  hamburger.addEventListener('click', function() { navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() { navLinks.classList.remove('open'); });
+  });
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  // Fade-in observer
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  document.querySelectorAll('.fade-in').forEach(function(el) { observer.observe(el); });
 
-  const barObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
+  // Skill bar animation
+  const barObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
       if (e.isIntersecting) {
-        e.target.querySelectorAll('.skill-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width + '%';
+        e.target.querySelectorAll('.skill-fill').forEach(function(bar) {
+          bar.style.width = bar.getAttribute('data-width') + '%';
         });
       }
     });
   }, { threshold: 0.3 });
-  document.querySelectorAll('.skill-category').forEach(el => barObserver.observe(el));
+  document.querySelectorAll('.skill-category').forEach(function(el) { barObserver.observe(el); });
 
-  function handleContact(e) {
-    e.preventDefault();
-    const btn = e.target;
-    btn.textContent = '✓ Message envoyé !';
-    btn.style.background = 'var(--accent3)';
-    setTimeout(() => { btn.textContent = 'Envoyer le message'; btn.style.background = ''; }, 3000);
-  }
+  // Contact button feedback
+  document.getElementById('sendBtn').addEventListener('click', function() {
+    this.textContent = 'Message envoy\u00e9 \u2713';
+    this.style.background = 'var(--accent3)';
+    this.style.color = '#0a0f1e';
+    var btn = this;
+    setTimeout(function() {
+      btn.textContent = 'Envoyer le message';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  });
 </script>
 </body>
 </html>
